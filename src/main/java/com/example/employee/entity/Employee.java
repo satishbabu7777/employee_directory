@@ -2,6 +2,8 @@
 package com.example.employee.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
 import java.time.LocalDate;
 
 @Entity
@@ -12,15 +14,22 @@ public class Employee {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Employee name must not be blank")
     private String name;
 
+    @NotBlank(message = "Email must not be blank")
+    @Email(message = "Please provide a valid email")
     @Column(unique = true, nullable = false)
     private String email;
 
+    @NotBlank(message = "Department must not be blank")
     private String department;
 
+    @Positive(message = "Salary must be greater than 0")
     private double salary;
 
+    @NotNull(message = "Joining date is required")
+    @PastOrPresent(message = "Joining date cannot be a future date")
     private LocalDate joiningDate;
 
     public Employee() {
